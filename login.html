@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Panenku</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body class="min-h-screen bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 flex items-center justify-center p-6 font-sans text-slate-900">
+
+  <!-- Mengikuti struktur LOGIN.svg dengan palet warna emerald & amber yang cerah -->
+  <main class="w-full max-w-[780px] bg-white rounded-3xl shadow-2xl border border-emerald-100 px-8 py-12 sm:px-20 sm:py-14">
+    <div class="text-center mb-10">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center shadow-lg">
+        <i class="fa-solid fa-seedling text-2xl"></i>
+      </div>
+      <h1 class="text-4xl font-extrabold text-slate-900 mb-2">Panen<span class="text-emerald-600">ku</span></h1>
+      <p class="text-base text-slate-600">Silahkan login untuk mengelola data pertanian</p>
+    </div>
+
+    <form id="login-form" class="space-y-5">
+      <div>
+        <label for="username" class="block text-sm font-bold text-slate-700 mb-1.5">Username</label>
+        <div class="relative">
+          <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-emerald-600"></i>
+          <input id="username" type="text" required placeholder="Masukkan username (contoh: admin)" class="w-full h-[54px] bg-emerald-50/50 border border-emerald-200 rounded-xl pl-11 pr-4 text-base outline-none focus:bg-white focus:ring-2 focus:ring-emerald-600 transition" />
+        </div>
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm font-bold text-slate-700 mb-1.5">Password</label>
+        <div class="relative">
+          <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-emerald-600"></i>
+          <input id="password" type="password" required placeholder="Masukkan password (contoh: admin123)" class="w-full h-[54px] bg-emerald-50/50 border border-emerald-200 rounded-xl pl-11 pr-4 text-base outline-none focus:bg-white focus:ring-2 focus:ring-emerald-600 transition" />
+        </div>
+      </div>
+
+      <button type="submit" class="w-full h-[54px] mt-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-base font-bold shadow-lg transition cursor-pointer">
+        <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Login
+      </button>
+
+      <p id="login-msg" class="text-center text-sm min-h-[20px]"></p>
+    </form>
+
+    <div class="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+      <div class="flex items-center gap-2">
+        <span>Akun Demo: <strong class="text-slate-900">admin</strong> / <strong class="text-slate-900">admin123</strong></span>
+        <button type="button" id="btn-demo-fill" class="px-2.5 py-1 bg-amber-400 hover:bg-amber-300 text-slate-900 rounded-lg text-[11px] font-bold transition">Isi Otomatis</button>
+      </div>
+      <a href="index.html" class="font-bold text-emerald-700 hover:underline">&larr; Kembali ke Beranda Frontend</a>
+    </div>
+  </main>
+
+  <script src="assets/js/store.js"></script>
+  <script>
+    (function () {
+      document.getElementById('btn-demo-fill').addEventListener('click', function () {
+        document.getElementById('username').value = 'admin';
+        document.getElementById('password').value = 'admin123';
+      });
+
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const user = document.getElementById('username').value.trim();
+        const pass = document.getElementById('password').value.trim();
+        const msg = document.getElementById('login-msg');
+
+        if (!user || !pass) {
+          msg.className = 'text-center text-sm text-rose-600 font-semibold';
+          msg.textContent = 'Username dan password wajib diisi.';
+          return;
+        }
+
+        const role = user.toLowerCase() === 'admin' ? 'Admin' : user;
+        PanenkuStore.setAuth({ username: user, role: role });
+
+        msg.className = 'text-center text-sm text-emerald-700 font-bold';
+        msg.textContent = 'Login berhasil! Mengalihkan ke Backend AdminLTE...';
+        setTimeout(function () {
+          window.location.href = 'admin/index.html';
+        }, 450);
+      });
+    })();
+  </script>
+</body>
+</html>
